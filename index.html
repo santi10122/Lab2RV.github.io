@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Celda Automatizada - A-Frame</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- A-Frame -->
+    <script src="https://aframe.io/releases/1.4.1/aframe.min.js"></script>
+  </head>
+  <body>
+    <!-- Escena -->
+    <a-scene renderer="antialias: true; colorManagement: true; physicallyCorrectLights: true" background="color: #ECECEC">
+      
+      <!-- Activos: carga del modelo OBJ -->
+      <a-assets timeout="20000">
+        <a-asset-item id="modelo-obj" src="assets/EnsamblajeTrabajoFinal.obj"></a-asset-item>
+      </a-assets>
+
+      <!-- Cámara -->
+      <a-entity position="0 1.6 5">
+        <a-camera wasd-controls-enabled="true" look-controls="reverseMouseDrag: false"></a-camera>
+      </a-entity>
+
+      <!-- Luces -->
+      <a-entity light="type: ambient; intensity: 0.6"></a-entity>
+      <a-entity light="type: directional; intensity: 1.2" position="2 6 4"></a-entity>
+
+      <!-- Piso -->
+      <a-plane rotation="-90 0 0" width="30" height="30" color="#cfd8dc" shadow="receive: true"></a-plane>
+
+      <!-- Modelo OBJ -->
+      <a-entity
+        id="celda"
+        obj-model="obj: #modelo-obj"
+        position="0 0 0"
+        rotation="0 0 0"
+        scale="0.01 0.01 0.01"
+        shadow="cast: true; receive: false">
+      </a-entity>
+
+      <!-- Cielo -->
+      <a-sky color="#f5f7fa"></a-sky>
+    </a-scene>
+  </body>
+</html>
